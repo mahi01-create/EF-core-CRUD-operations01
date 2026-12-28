@@ -1,0 +1,56 @@
+@model IEnumerable<AspNetCoreCrudDemo.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-4 text-primary">Students List</h1>
+        <a asp-action="Create" class="btn btn-success btn-lg shadow-sm">
+            <i class="bi bi-person-plus-fill"></i> Add New Student
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="px-4 py-3">@Html.DisplayNameFor(model => model.Name)</th>
+                            <th class="px-4 py-3">@Html.DisplayNameFor(model => model.EnrollmentNo)</th>
+                            <th class="px-4 py-3">@Html.DisplayNameFor(model => model.Email)</th>
+                            <th class="px-4 py-3">@Html.DisplayNameFor(model => model.Course)</th>
+                            <th class="px-4 py-3 text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model) {
+                            <tr>
+                                <td class="px-4 py-3 align-middle font-weight-bold">@Html.DisplayFor(modelItem => item.Name)</td>
+                                <td class="px-4 py-3 align-middle">@Html.DisplayFor(modelItem => item.EnrollmentNo)</td>
+                                <td class="px-4 py-3 align-middle">@Html.DisplayFor(modelItem => item.Email)</td>
+                                <td class="px-4 py-3 align-middle">@Html.DisplayFor(modelItem => item.Course)</td>
+                                <td class="px-4 py-3 text-end align-middle">
+                                    <div class="btn-group shadow-sm">
+                                        <a asp-action="Edit" asp-route-id="@item.StudentId" class="btn btn-outline-info btn-sm" title="Edit">
+                                            Edit
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.StudentId" class="btn btn-outline-secondary btn-sm" title="Details">
+                                            Details
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.StudentId" class="btn btn-outline-danger btn-sm" title="Delete">
+                                            Delete
+                                        </a>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
